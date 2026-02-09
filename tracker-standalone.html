@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Tracker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    #form-section {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    #form-section h2 {
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      color: #2c3e50;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .form-group input[type="text"],
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-group input[type="text"]:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 0.3rem;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    .radio-label input[type="radio"] {
+      cursor: pointer;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    button {
+      padding: 0.5rem 1.25rem;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    #submit-btn {
+      background: #3498db;
+      color: #fff;
+    }
+
+    #submit-btn:hover {
+      background: #2980b9;
+    }
+
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #ccc;
+    }
+
+    #list-section {
+      background: #fff;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .list-header h2 {
+      font-size: 1.2rem;
+      color: #2c3e50;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-group label {
+      font-size: 0.9rem;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .filter-group select {
+      padding: 0.35rem 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    #empty-message {
+      text-align: center;
+      color: #999;
+      padding: 2rem 0;
+      font-style: italic;
+    }
+
+    .entry-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+
+    .entry-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-card.applied {
+      border-left: 4px solid #27ae60;
+    }
+
+    .entry-card.skipped {
+      border-left: 4px solid #e67e22;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+
+    .entry-info h3 {
+      font-size: 1rem;
+      color: #2c3e50;
+      margin-bottom: 0.15rem;
+    }
+
+    .entry-info .position {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .entry-badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .badge-applied {
+      background: #e8f8f0;
+      color: #27ae60;
+    }
+
+    .badge-skipped {
+      background: #fef3e8;
+      color: #e67e22;
+    }
+
+    .entry-notes {
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .entry-notes strong {
+      color: #444;
+    }
+
+    .entry-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .entry-actions button {
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-edit {
+      background: #f0f0f0;
+      color: #555;
+    }
+
+    .btn-edit:hover {
+      background: #e0e0e0;
+    }
+
+    .btn-delete {
+      background: #fce4e4;
+      color: #c0392b;
+    }
+
+    .btn-delete:hover {
+      background: #f5c6c6;
+    }
+
+    .entry-date {
+      font-size: 0.75rem;
+      color: #aaa;
+      margin-top: 0.4rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Job Application Tracker</h1>
+  </header>
+
+  <main>
+    <section id="form-section">
+      <h2 id="form-title">Add New Entry</h2>
+      <form id="entry-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" required placeholder="e.g. Acme Corp">
+          </div>
+          <div class="form-group">
+            <label for="position">Position Title</label>
+            <input type="text" id="position" required placeholder="e.g. Software Engineer">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Did you apply?</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="applied" value="yes" checked>
+              Yes, I applied
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="applied" value="no">
+              No, I skipped it
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" id="applied-notes-group">
+          <label for="applied-notes">Application Notes</label>
+          <textarea id="applied-notes" rows="3" placeholder="e.g. Applied via website, referred by John..."></textarea>
+        </div>
+
+        <div class="form-group hidden" id="skipped-notes-group">
+          <label for="skipped-notes">Why did you skip it?</label>
+          <textarea id="skipped-notes" rows="3" placeholder="e.g. Salary too low, bad reviews..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Add Entry</button>
+          <button type="button" id="cancel-btn" class="btn-secondary hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="list-section">
+      <div class="list-header">
+        <h2>Your Entries</h2>
+        <div class="filter-group">
+          <label for="filter">Filter:</label>
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="applied">Applied</option>
+            <option value="skipped">Not Applied</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="entries-container">
+        <p id="empty-message">No entries yet. Add your first job above!</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "jobTrackerEntries";
+
+      var form = document.getElementById("entry-form");
+      var companyInput = document.getElementById("company");
+      var positionInput = document.getElementById("position");
+      var appliedNotesGroup = document.getElementById("applied-notes-group");
+      var skippedNotesGroup = document.getElementById("skipped-notes-group");
+      var appliedNotes = document.getElementById("applied-notes");
+      var skippedNotes = document.getElementById("skipped-notes");
+      var submitBtn = document.getElementById("submit-btn");
+      var cancelBtn = document.getElementById("cancel-btn");
+      var formTitle = document.getElementById("form-title");
+      var filterSelect = document.getElementById("filter");
+      var entriesContainer = document.getElementById("entries-container");
+      var emptyMessage = document.getElementById("empty-message");
+
+      var editingId = null;
+
+      function loadEntries() {
+        try {
+          var data = localStorage.getItem(STORAGE_KEY);
+          return data ? JSON.parse(data) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveEntries(entries) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      }
+
+      function getAppliedValue() {
+        var radios = document.querySelectorAll('input[name="applied"]');
+        for (var i = 0; i < radios.length; i++) {
+          if (radios[i].checked) return radios[i].value;
+        }
+        return "yes";
+      }
+
+      function setAppliedValue(val) {
+        var radios = document.querySelectorAll('input[name="applied"]');
+        for (var i = 0; i < radios.length; i++) {
+          radios[i].checked = radios[i].value === val;
+        }
+      }
+
+      function updateNotesVisibility() {
+        var applied = getAppliedValue();
+        if (applied === "yes") {
+          appliedNotesGroup.classList.remove("hidden");
+          skippedNotesGroup.classList.add("hidden");
+        } else {
+          appliedNotesGroup.classList.add("hidden");
+          skippedNotesGroup.classList.remove("hidden");
+        }
+      }
+
+      var radios = document.querySelectorAll('input[name="applied"]');
+      for (var i = 0; i < radios.length; i++) {
+        radios[i].addEventListener("change", updateNotesVisibility);
+      }
+
+      function renderEntries() {
+        var entries = loadEntries();
+        var filterValue = filterSelect.value;
+
+        var filtered = entries.filter(function (entry) {
+          if (filterValue === "applied") return entry.applied;
+          if (filterValue === "skipped") return !entry.applied;
+          return true;
+        });
+
+        entriesContainer.innerHTML = "";
+
+        if (filtered.length === 0) {
+          var msg = entries.length === 0
+            ? "No entries yet. Add your first job above!"
+            : "No entries match this filter.";
+          emptyMessage.textContent = msg;
+          entriesContainer.appendChild(emptyMessage);
+          emptyMessage.classList.remove("hidden");
+          return;
+        }
+
+        filtered.forEach(function (entry) {
+          var card = document.createElement("div");
+          card.className = "entry-card " + (entry.applied ? "applied" : "skipped");
+
+          var notes = entry.applied ? entry.appliedNotes : entry.skippedNotes;
+          var notesHtml = "";
+          if (notes) {
+            var label = entry.applied ? "Notes" : "Reason skipped";
+            notesHtml =
+              '<div class="entry-notes"><strong>' +
+              label +
+              ":</strong> " +
+              escapeHtml(notes) +
+              "</div>";
+          }
+
+          var dateStr = new Date(entry.createdAt).toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          });
+
+          card.innerHTML =
+            '<div class="entry-header">' +
+            '  <div class="entry-info">' +
+            "    <h3>" +
+            escapeHtml(entry.company) +
+            "</h3>" +
+            '    <span class="position">' +
+            escapeHtml(entry.position) +
+            "</span>" +
+            "  </div>" +
+            '  <span class="entry-badge ' +
+            (entry.applied ? "badge-applied" : "badge-skipped") +
+            '">' +
+            (entry.applied ? "Applied" : "Skipped") +
+            "</span>" +
+            "</div>" +
+            notesHtml +
+            '<div class="entry-date">Added ' +
+            dateStr +
+            "</div>" +
+            '<div class="entry-actions">' +
+            '  <button class="btn-edit" data-id="' +
+            entry.id +
+            '">Edit</button>' +
+            '  <button class="btn-delete" data-id="' +
+            entry.id +
+            '">Delete</button>' +
+            "</div>";
+
+          entriesContainer.appendChild(card);
+        });
+      }
+
+      function escapeHtml(str) {
+        var div = document.createElement("div");
+        div.appendChild(document.createTextNode(str));
+        return div.innerHTML;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        var applied = getAppliedValue() === "yes";
+        var entry = {
+          id: editingId || Date.now().toString(),
+          company: companyInput.value.trim(),
+          position: positionInput.value.trim(),
+          applied: applied,
+          appliedNotes: applied ? appliedNotes.value.trim() : "",
+          skippedNotes: !applied ? skippedNotes.value.trim() : "",
+          createdAt: editingId ? getEntryDate(editingId) : new Date().toISOString(),
+        };
+
+        var entries = loadEntries();
+
+        if (editingId) {
+          entries = entries.map(function (e) {
+            return e.id === editingId ? entry : e;
+          });
+          editingId = null;
+        } else {
+          entries.unshift(entry);
+        }
+
+        saveEntries(entries);
+        resetForm();
+        renderEntries();
+      });
+
+      function getEntryDate(id) {
+        var entries = loadEntries();
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].id === id) return entries[i].createdAt;
+        }
+        return new Date().toISOString();
+      }
+
+      entriesContainer.addEventListener("click", function (e) {
+        var target = e.target;
+        if (target.classList.contains("btn-delete")) {
+          var id = target.getAttribute("data-id");
+          var entries = loadEntries().filter(function (entry) {
+            return entry.id !== id;
+          });
+          saveEntries(entries);
+          if (editingId === id) resetForm();
+          renderEntries();
+        }
+
+        if (target.classList.contains("btn-edit")) {
+          var id = target.getAttribute("data-id");
+          var entries = loadEntries();
+          var entry = null;
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].id === id) {
+              entry = entries[i];
+              break;
+            }
+          }
+          if (!entry) return;
+
+          editingId = entry.id;
+          companyInput.value = entry.company;
+          positionInput.value = entry.position;
+          setAppliedValue(entry.applied ? "yes" : "no");
+          appliedNotes.value = entry.appliedNotes || "";
+          skippedNotes.value = entry.skippedNotes || "";
+          updateNotesVisibility();
+
+          formTitle.textContent = "Edit Entry";
+          submitBtn.textContent = "Save Changes";
+          cancelBtn.classList.remove("hidden");
+
+          form.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      cancelBtn.addEventListener("click", function () {
+        resetForm();
+      });
+
+      function resetForm() {
+        editingId = null;
+        form.reset();
+        setAppliedValue("yes");
+        updateNotesVisibility();
+        formTitle.textContent = "Add New Entry";
+        submitBtn.textContent = "Add Entry";
+        cancelBtn.classList.add("hidden");
+      }
+
+      filterSelect.addEventListener("change", renderEntries);
+
+      updateNotesVisibility();
+      renderEntries();
+    })();
+  </script>
+</body>
+</html>
