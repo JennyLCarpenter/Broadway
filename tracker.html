@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Tracker</title>
+  <link href="./resources/css/tracker.css" type="text/css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Job Application Tracker</h1>
+    <nav>
+      <a href="index.html">Back to Broadway</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Add / Edit Form -->
+    <section id="form-section">
+      <h2 id="form-title">Add New Entry</h2>
+      <form id="entry-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" required placeholder="e.g. Acme Corp">
+          </div>
+          <div class="form-group">
+            <label for="position">Position Title</label>
+            <input type="text" id="position" required placeholder="e.g. Software Engineer">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Did you apply?</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="applied" value="yes" checked>
+              Yes, I applied
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="applied" value="no">
+              No, I skipped it
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" id="applied-notes-group">
+          <label for="applied-notes">Application Notes</label>
+          <textarea id="applied-notes" rows="3" placeholder="e.g. Applied via website, referred by John..."></textarea>
+        </div>
+
+        <div class="form-group hidden" id="skipped-notes-group">
+          <label for="skipped-notes">Why did you skip it?</label>
+          <textarea id="skipped-notes" rows="3" placeholder="e.g. Salary too low, bad reviews..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Add Entry</button>
+          <button type="button" id="cancel-btn" class="btn-secondary hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filter and List -->
+    <section id="list-section">
+      <div class="list-header">
+        <h2>Your Entries</h2>
+        <div class="filter-group">
+          <label for="filter">Filter:</label>
+          <select id="filter">
+            <option value="all">All</option>
+            <option value="applied">Applied</option>
+            <option value="skipped">Not Applied</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="entries-container">
+        <p id="empty-message">No entries yet. Add your first job above!</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./resources/js/tracker.js"></script>
+</body>
+</html>
